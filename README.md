@@ -1,9 +1,10 @@
 # ₿ Binance Futures Testnet Trading Bot
 
 A clean, modular Python CLI application for placing orders on the **Binance Futures USDT-M Testnet**.  
-Supports **MARKET**, **LIMIT**, and **STOP_MARKET** (bonus) orders with structured logging, full error handling, and an optional interactive guided mode.
+Supports MARKET, LIMIT, and STOP_MARKET (bonus) orders with structured logging, full error handling, and an optional interactive guided mode.
 
 ---
+I initially built the project to load the API key and Secret key from a .env file by importing the environment variables directly into the files where they were needed. However, due to some configuration issues the .env setup was not working properly.  To resolve this, I modified the project so that when the program starts, it prompts the user in the terminal to enter their API Key and Secret Key, after which the bot runs normally.  Sorry for this inconvenience. For development purposes, you can still take the API Key and Secret Key from my .env file if needed, although I understand that uploading such sensitive information publicly is not advisable.  I have also written the README file with the help of ChatGPT to explain the project and its setup clearly.
 
 ## Project Structure
 
