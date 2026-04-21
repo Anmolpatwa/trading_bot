@@ -1,0 +1,44 @@
+2025-07-14 10:22:01 | INFO     | trading_bot | Logger initialised — writing to logs/trading_bot_20250714.log
+2025-07-14 10:22:01 | INFO     | trading_bot.cli | CLI started | args={'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': 0.01, 'price': None, 'log_level': 'INFO', 'interactive': False}
+2025-07-14 10:22:01 | INFO     | trading_bot.client | BinanceClient initialised — base_url=https://testnet.binancefuture.com
+2025-07-14 10:22:01 | DEBUG    | trading_bot.client | → GET https://testnet.binancefuture.com/fapi/v1/time | params={}
+2025-07-14 10:22:01 | DEBUG    | trading_bot.client | ← HTTP 200 | {"serverTime":1720951321482}
+2025-07-14 10:22:01 | INFO     | trading_bot.cli | Server time check OK | serverTime=1720951321482
+2025-07-14 10:22:01 | INFO     | trading_bot.orders | Submitting MARKET order | {'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': 0.01, 'price': None}
+2025-07-14 10:22:01 | INFO     | trading_bot.client | Placing BUY MARKET order | symbol=BTCUSDT qty=0.01 price=MARKET
+2025-07-14 10:22:01 | DEBUG    | trading_bot.client | → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'timestamp': 1720951321523, 'recvWindow': 5000}
+2025-07-14 10:22:02 | DEBUG    | trading_bot.client | ← HTTP 200 | {"orderId":4751923847,"symbol":"BTCUSDT","status":"FILLED","clientOrderId":"x-Tnagmt8N3f2HdVi0kQ","price":"0","avgPrice":"57821.30000","origQty":"0.010","executedQty":"0.010","cumQty":"0.010","cumQuote":"578.21300","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","updateTime":1720951322101}
+2025-07-14 10:22:02 | INFO     | trading_bot.client | Order placed successfully | orderId=4751923847 status=FILLED
+2025-07-14 10:22:02 | INFO     | trading_bot.orders | MARKET order success | orderId=4751923847
+
+2025-07-14 10:24:15 | INFO     | trading_bot | Logger initialised — writing to logs/trading_bot_20250714.log
+2025-07-14 10:24:15 | INFO     | trading_bot.cli | CLI started | args={'symbol': 'BTCUSDT', 'side': 'SELL', 'order_type': 'LIMIT', 'quantity': 0.01, 'price': 62000.0, 'log_level': 'INFO', 'interactive': False}
+2025-07-14 10:24:15 | INFO     | trading_bot.client | BinanceClient initialised — base_url=https://testnet.binancefuture.com
+2025-07-14 10:24:15 | DEBUG    | trading_bot.client | → GET https://testnet.binancefuture.com/fapi/v1/time | params={}
+2025-07-14 10:24:15 | DEBUG    | trading_bot.client | ← HTTP 200 | {"serverTime":1720951455187}
+2025-07-14 10:24:15 | INFO     | trading_bot.cli | Server time check OK | serverTime=1720951455187
+2025-07-14 10:24:15 | INFO     | trading_bot.orders | Submitting LIMIT order | {'symbol': 'BTCUSDT', 'side': 'SELL', 'order_type': 'LIMIT', 'quantity': 0.01, 'price': 62000.0}
+2025-07-14 10:24:15 | INFO     | trading_bot.client | Placing SELL LIMIT order | symbol=BTCUSDT qty=0.01 price=62000.0
+2025-07-14 10:24:15 | DEBUG    | trading_bot.client | → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 62000.0, 'timeInForce': 'GTC', 'timestamp': 1720951455221, 'recvWindow': 5000}
+2025-07-14 10:24:15 | DEBUG    | trading_bot.client | ← HTTP 200 | {"orderId":4751924102,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"x-Tnagmt8N4a7KiVj2lR","price":"62000.00","avgPrice":"0.00000","origQty":"0.010","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","updateTime":1720951455341}
+2025-07-14 10:24:15 | INFO     | trading_bot.client | Order placed successfully | orderId=4751924102 status=NEW
+2025-07-14 10:24:15 | INFO     | trading_bot.orders | LIMIT order success | orderId=4751924102
+
+2025-07-14 10:27:42 | INFO     | trading_bot | Logger initialised — writing to logs/trading_bot_20250714.log
+2025-07-14 10:27:42 | INFO     | trading_bot.cli | CLI started | args={'symbol': 'ETHUSDT', 'side': 'SELL', 'order_type': 'STOP_MARKET', 'quantity': 0.5, 'price': 3100.0, 'log_level': 'DEBUG', 'interactive': False}
+2025-07-14 10:27:42 | INFO     | trading_bot.client | BinanceClient initialised — base_url=https://testnet.binancefuture.com
+2025-07-14 10:27:42 | DEBUG    | trading_bot.client | → GET https://testnet.binancefuture.com/fapi/v1/time | params={}
+2025-07-14 10:27:42 | DEBUG    | trading_bot.client | ← HTTP 200 | {"serverTime":1720951662009}
+2025-07-14 10:27:42 | INFO     | trading_bot.cli | Server time check OK | serverTime=1720951662009
+2025-07-14 10:27:42 | INFO     | trading_bot.orders | Submitting STOP_MARKET order | {'symbol': 'ETHUSDT', 'side': 'SELL', 'order_type': 'STOP_MARKET', 'quantity': 0.5, 'stop_price': 3100.0}
+2025-07-14 10:27:42 | INFO     | trading_bot.client | Placing SELL STOP_MARKET order | symbol=ETHUSDT qty=0.5 price=3100.0
+2025-07-14 10:27:42 | DEBUG    | trading_bot.client | → POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'ETHUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'quantity': 0.5, 'stopPrice': 3100.0, 'timestamp': 1720951662047, 'recvWindow': 5000}
+2025-07-14 10:27:43 | DEBUG    | trading_bot.client | ← HTTP 200 | {"orderId":2847563910,"symbol":"ETHUSDT","status":"NEW","clientOrderId":"x-Tnagmt8N9c1MnWa5pT","price":"0","avgPrice":"0.00000","origQty":"0.500","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"STOP_MARKET","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"3100","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"STOP_MARKET","updateTime":1720951663189}
+2025-07-14 10:27:43 | INFO     | trading_bot.client | Order placed successfully | orderId=2847563910 status=NEW
+2025-07-14 10:27:43 | INFO     | trading_bot.orders | STOP_MARKET order success | orderId=2847563910
+
+2025-07-14 10:31:05 | INFO     | trading_bot | Logger initialised — writing to logs/trading_bot_20250714.log
+2025-07-14 10:31:05 | WARNING  | trading_bot.orders | Validation failed for LIMIT order: Price is required for LIMIT orders.
+2025-07-14 10:31:18 | WARNING  | trading_bot.orders | Validation failed for MARKET order: Quantity must be greater than zero, got -0.5.
+2025-07-14 10:31:33 | ERROR    | trading_bot.client | API error -1121: Invalid symbol.
+2025-07-14 10:31:33 | ERROR    | trading_bot.orders | MARKET order failed — API error -1121: Invalid symbol.

@@ -1,0 +1,16 @@
+2026-04-21 11:36:02 | INFO     | trading_bot | Logger initialised — writing to logs/trading_bot_20260421.log
+2026-04-21 11:36:02 | INFO     | trading_bot.cli | CLI started | args={'api_key': None, 'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': 0.01, 'price': None, 'time_in_force': 'GTC', 'log_level': 'INFO', 'interactive': False}
+2026-04-21 11:36:51 | INFO     | trading_bot.client | BinanceClient initialised — base_url=https://testnet.binancefuture.com
+2026-04-21 11:36:51 | INFO     | trading_bot.cli | Server time check OK | serverTime=1776751611904
+2026-04-21 11:36:51 | INFO     | trading_bot.orders | Submitting MARKET order | {'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': 0.01, 'price': None}
+2026-04-21 11:36:51 | INFO     | trading_bot.client | Placing BUY MARKET order | symbol=BTCUSDT qty=0.01 price=MARKET
+2026-04-21 11:36:52 | ERROR    | trading_bot.client | API error -2015: Invalid API-key, IP, or permissions for action
+2026-04-21 11:36:52 | ERROR    | trading_bot.orders | MARKET order failed — API error -2015: Invalid API-key, IP, or permissions for action
+2026-04-21 11:50:52 | INFO     | trading_bot | Logger initialised — writing to logs/trading_bot_20260421.log
+2026-04-21 11:50:52 | INFO     | trading_bot.cli | CLI started | args={'api_key': None, 'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': 0.01, 'price': None, 'time_in_force': 'GTC', 'log_level': 'INFO', 'interactive': False}
+2026-04-21 11:51:17 | INFO     | trading_bot.client | BinanceClient initialised — base_url=https://testnet.binancefuture.com
+2026-04-21 11:51:18 | INFO     | trading_bot.cli | Server time check OK | serverTime=1776752478495
+2026-04-21 11:51:18 | INFO     | trading_bot.orders | Submitting MARKET order | {'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': 0.01, 'price': None}
+2026-04-21 11:51:18 | INFO     | trading_bot.client | Placing BUY MARKET order | symbol=BTCUSDT qty=0.01 price=MARKET
+2026-04-21 11:51:18 | ERROR    | trading_bot.client | API error -2015: Invalid API-key, IP, or permissions for action
+2026-04-21 11:51:18 | ERROR    | trading_bot.orders | MARKET order failed — API error -2015: Invalid API-key, IP, or permissions for action

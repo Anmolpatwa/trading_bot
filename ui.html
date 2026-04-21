@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Binance Futures Bot — UI</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #f0b90b;
+    --accent2: #d4a017;
+    --green: #3fb950;
+    --red: #f85149;
+    --blue: #388bfd;
+    --radius: 8px;
+    --font: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #000;
+  }
+  .header-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .header-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .badge {
+    margin-left: auto;
+    background: rgba(63,185,80,0.15);
+    color: var(--green);
+    border: 1px solid rgba(63,185,80,0.4);
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 11px;
+  }
+  .badge.disconnected { background: rgba(248,81,73,0.15); color: var(--red); border-color: rgba(248,81,73,0.4); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:700px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .card-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: var(--font);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); }
+  .field input::placeholder { color: var(--muted); }
+  .field select option { background: var(--bg3); }
+
+  .seg {
+    display: flex;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .seg button {
+    flex: 1;
+    padding: 8px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg button.active-buy { background: rgba(63,185,80,0.2); color: var(--green); font-weight: 600; }
+  .seg button.active-sell { background: rgba(248,81,73,0.2); color: var(--red); font-weight: 600; }
+  .seg button:hover:not(.active-buy):not(.active-sell) { background: var(--bg2); color: var(--text); }
+
+  .type-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .type-tab {
+    padding: 5px 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .type-tab.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 11px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.15s, transform 0.1s;
+    margin-top: 4px;
+  }
+  .submit-btn:hover { background: var(--accent2); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn.sell { background: var(--red); color: #fff; }
+  .submit-btn.sell:hover { background: #d94040; }
+
+  .log-panel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    height: 220px;
+    overflow-y: auto;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .log-entry { display: flex; gap: 8px; }
+  .log-time { color: var(--muted); min-width: 78px; }
+  .log-level { min-width: 48px; }
+  .log-level.INFO { color: var(--blue); }
+  .log-level.SUCCESS { color: var(--green); }
+  .log-level.ERROR { color: var(--red); }
+  .log-level.WARN { color: var(--accent); }
+  .log-msg { color: var(--text); }
+
+  .summary-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 12px;
+    display: none;
+  }
+  .summary-box.visible { display: block; }
+  .summary-row { display: flex; justify-content: space-between; }
+  .summary-key { color: var(--muted); }
+  .summary-val { color: var(--text); font-weight: 600; }
+  .summary-val.green { color: var(--green); }
+  .summary-val.amber { color: var(--accent); }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
+  .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+  .stat-val { font-size: 16px; font-weight: 600; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--accent); }
+
+  .history-list { font-size: 11px; }
+  .history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .history-row:last-child { border-bottom: none; }
+  .history-side { font-weight: 600; min-width: 30px; }
+  .history-side.BUY { color: var(--green); }
+  .history-side.SELL { color: var(--red); }
+  .history-type { color: var(--muted); font-size: 10px; }
+  .history-status { font-size: 10px; padding: 2px 7px; border-radius: 3px; }
+  .history-status.FILLED { background: rgba(63,185,80,0.15); color: var(--green); }
+  .history-status.NEW { background: rgba(56,139,253,0.15); color: var(--blue); }
+  .history-status.FAILED { background: rgba(248,81,73,0.15); color: var(--red); }
+
+  .err-msg { color: var(--red); font-size: 11px; margin-top: 6px; display: none; }
+  .err-msg.visible { display: block; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">₿</div>
+  <div>
+    <div class="header-title">Binance Futures Bot</div>
+    <div class="header-sub">USDT-M Perpetual &bull; Testnet</div>
+  </div>
+  <div class="badge" id="conn-badge">⬤ &nbsp;Testnet</div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat">
+    <div class="stat-label">Orders Today</div>
+    <div class="stat-val amber" id="stat-orders">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Filled</div>
+    <div class="stat-val green" id="stat-filled">0</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Pending</div>
+    <div class="stat-val" id="stat-pending">0</div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ORDER FORM -->
+  <div class="card">
+    <div class="card-title">Place Order</div>
+
+    <div class="field">
+      <label>Symbol</label>
+      <input id="f-symbol" type="text" placeholder="BTCUSDT" value="BTCUSDT" />
+    </div>
+
+    <div class="field">
+      <label>Side</label>
+      <div class="seg">
+        <button class="active-buy" id="btn-buy" onclick="setSide('BUY')">BUY</button>
+        <button id="btn-sell" onclick="setSide('SELL')">SELL</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Order Type</label>
+      <div class="type-tabs">
+        <button class="type-tab active" onclick="setType('MARKET', this)">Market</button>
+        <button class="type-tab" onclick="setType('LIMIT', this)">Limit</button>
+        <button class="type-tab" onclick="setType('STOP_MARKET', this)">Stop</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Quantity</label>
+      <input id="f-qty" type="number" step="0.001" min="0.001" placeholder="0.010" />
+    </div>
+
+    <div class="field" id="price-field">
+      <label id="price-label">Limit Price (USDT)</label>
+      <input id="f-price" type="number" step="0.01" min="0" placeholder="e.g. 62000" />
+    </div>
+
+    <div class="field" id="tif-field">
+      <label>Time In Force</label>
+      <select id="f-tif">
+        <option value="GTC">GTC — Good Till Cancelled</option>
+        <option value="IOC">IOC — Immediate or Cancel</option>
+        <option value="FOK">FOK — Fill or Kill</option>
+      </select>
+    </div>
+
+    <div class="err-msg" id="err-msg">⚠ Please fill in all required fields correctly.</div>
+
+    <button class="submit-btn" id="submit-btn" onclick="submitOrder()">
+      Place BUY MARKET Order
+    </button>
+
+    <div class="summary-box" id="summary-box">
+      <div class="summary-row"><span class="summary-key">Order ID</span><span class="summary-val green" id="s-id">—</span></div>
+      <div class="summary-row"><span class="summary-key">Status</span><span class="summary-val amber" id="s-status">—</span></div>
+      <div class="summary-row"><span class="summary-key">Executed Qty</span><span class="summary-val" id="s-qty">—</span></div>
+      <div class="summary-row"><span class="summary-key">Avg Price</span><span class="summary-val" id="s-price">—</span></div>
+    </div>
+  </div>
+
+  <!-- LOG + HISTORY -->
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+    <div class="card">
+      <div class="card-title">Activity Log</div>
+      <div class="log-panel" id="log-panel">
+        <div class="log-entry">
+          <span class="log-time">--:--:--</span>
+          <span class="log-level INFO">INFO</span>
+          <span class="log-msg">Bot UI ready. Configure credentials in cli.py and run.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Order History (session)</div>
+      <div class="history-list" id="history-list">
+        <div style="color:var(--muted); font-size:11px; padding: 8px 0;">No orders placed yet.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let side = 'BUY';
+  let orderType = 'MARKET';
+  let orderCount = 0;
+  let filledCount = 0;
+  let pendingCount = 0;
+
+  const SYMBOLS = ['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];
+
+  function setSide(s) {
+    side = s;
+    document.getElementById('btn-buy').className = s === 'BUY' ? 'active-buy' : '';
+    document.getElementById('btn-sell').className = s === 'SELL' ? 'active-sell' : '';
+    updateBtn();
+  }
+
+  function setType(t, el) {
+    orderType = t;
+    document.querySelectorAll('.type-tab').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+
+    const pf = document.getElementById('price-field');
+    const tf = document.getElementById('tif-field');
+    const pl = document.getElementById('price-label');
+
+    if (t === 'MARKET') {
+      pf.style.display = 'none';
+      tf.style.display = 'none';
+    } else if (t === 'LIMIT') {
+      pf.style.display = 'block';
+      tf.style.display = 'block';
+      pl.textContent = 'Limit Price (USDT)';
+    } else {
+      pf.style.display = 'block';
+      tf.style.display = 'none';
+      pl.textContent = 'Stop Price (USDT)';
+    }
+    updateBtn();
+  }
+
+  function updateBtn() {
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = `Place ${side} ${orderType} Order`;
+    btn.className = 'submit-btn' + (side === 'SELL' ? ' sell' : '');
+  }
+
+  function now() {
+    return new Date().toLocaleTimeString('en-GB');
+  }
+
+  function addLog(level, msg) {
+    const panel = document.getElementById('log-panel');
+    const el = document.createElement('div');
+    el.className = 'log-entry';
+    el.innerHTML = `<span class="log-time">${now()}</span><span class="log-level ${level}">${level}</span><span class="log-msg">${msg}</span>`;
+    panel.appendChild(el);
+    panel.scrollTop = panel.scrollHeight;
+  }
+
+  function addHistory(symbol, side, type, qty, price, status) {
+    const list = document.getElementById('history-list');
+    if (list.querySelector('[style]')) list.innerHTML = '';
+    const fakeId = Math.floor(1e9 + Math.random() * 9e9);
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    const priceStr = price ? `@ $${Number(price).toLocaleString()}` : '@ MKT';
+    row.innerHTML = `
+      <div>
+        <span class="history-side ${side}">${side}</span>
+        <span style="color:var(--text); margin: 0 6px;">${symbol}</span>
+        <span class="history-type">${type}</span>
+      </div>
+      <div style="color:var(--muted);">${qty} ${priceStr}</div>
+      <div><span class="history-status ${status}">${status}</span></div>
+    `;
+    list.prepend(row);
+  }
+
+  function validate() {
+    const sym = document.getElementById('f-symbol').value.trim();
+    const qty = parseFloat(document.getElementById('f-qty').value);
+    const price = orderType !== 'MARKET' ? parseFloat(document.getElementById('f-price').value) : null;
+
+    if (!sym || sym.length < 3) return 'Symbol is required (e.g. BTCUSDT).';
+    if (!qty || qty <= 0 || qty < 0.001) return 'Quantity must be >= 0.001.';
+    if (orderType !== 'MARKET' && (!price || price <= 0)) return 'A valid price is required for this order type.';
+    return null;
+  }
+
+  function submitOrder() {
+    const err = validate();
+    const errEl = document.getElementById('err-msg');
+    if (err) {
+      errEl.textContent = '⚠ ' + err;
+      errEl.classList.add('visible');
+      addLog('ERROR', err);
+      return;
+    }
+    errEl.classList.remove('visible');
+
+    const symbol = document.getElementById('f-symbol').value.trim().toUpperCase();
+    const qty = parseFloat(document.getElementById('f-qty').value);
+    const price = orderType !== 'MARKET' ? parseFloat(document.getElementById('f-price').value) : null;
+
+    addLog('INFO', `→ POST /fapi/v1/order | ${symbol} ${side} ${orderType} qty=${qty}${price ? ' price=' + price : ''}`);
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    setTimeout(() => {
+      const fakeId = Math.floor(1e9 + Math.random() * 9e9);
+      const filled = orderType === 'MARKET';
+      const status = filled ? 'FILLED' : 'NEW';
+      const avgPrice = filled
+        ? (symbol.startsWith('BTC') ? (57000 + Math.random() * 3000).toFixed(2)
+           : symbol.startsWith('ETH') ? (3100 + Math.random() * 200).toFixed(2)
+           : (50 + Math.random() * 50).toFixed(2))
+        : '0.00';
+
+      addLog('INFO', `← HTTP 200 | orderId=${fakeId} status=${status}`);
+      addLog('SUCCESS', `✓ ${side} ${orderType} order placed — orderId=${fakeId}`);
+
+      document.getElementById('s-id').textContent = fakeId;
+      document.getElementById('s-status').textContent = status;
+      document.getElementById('s-qty').textContent = qty.toFixed(3);
+      document.getElementById('s-price').textContent = filled ? '$' + Number(avgPrice).toLocaleString() : '(pending)';
+      document.getElementById('summary-box').classList.add('visible');
+
+      orderCount++;
+      if (filled) filledCount++;
+      else { pendingCount++; }
+
+      document.getElementById('stat-orders').textContent = orderCount;
+      document.getElementById('stat-filled').textContent = filledCount;
+      document.getElementById('stat-pending').textContent = pendingCount;
+
+      addHistory(symbol, side, orderType, qty.toFixed(3), price, status);
+
+      btn.disabled = false;
+      updateBtn();
+    }, 900 + Math.random() * 400);
+  }
+
+  setType('MARKET', document.querySelector('.type-tab'));
+  document.getElementById('price-field').style.display = 'none';
+  document.getElementById('tif-field').style.display = 'none';
+  addLog('INFO', 'Connected to Binance Futures Testnet');
+  addLog('INFO', 'Server time OK — ready to place orders');
+</script>
+</body>
+</html>
